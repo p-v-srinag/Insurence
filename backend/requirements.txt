@@ -1,0 +1,35 @@
+# The Policy Truthteller — Backend Dependencies
+# Target: Python 3.11 / 3.12 (recommended for full AI stack wheels)
+#
+# To run the full stack:  pip install -r requirements.txt
+# To run deterministically with no LLM keys (offline demo mode), the minimal
+# set is: fastapi, uvicorn, pydantic, python-multipart, httpx, pypdf
+# The heavier RAG/LLM integrations are all optional and degrade gracefully.
+
+# ---- Web framework ----
+fastapi>=0.110
+uvicorn[standard]>=0.29
+python-multipart>=0.0.9
+httpx>=0.27
+pydantic>=2.6
+pydantic-settings>=2.2
+
+# ---- PDF parsing (layout preservation) ----
+pdfplumber>=0.11
+pypdf>=4.0
+
+# ---- Optional: LangChain / LlamaIndex (heavier, requires py>=3.11 wheels) ----
+# langchain>=0.2
+# langchain-google-genai>=1.0
+# llama-index-core>=0.10
+
+# ---- Optional: Instructor for strict structured extraction ----
+# instructor>=1.3
+# openai>=1.30
+
+# ---- Optional: Vector store (pgvector / Qdrant) ----
+# qdrant-client>=1.9
+# psycopg2-binary>=2.9
+
+# ---- Optional: local/offline dense embeddings ----
+# sentence-transformers>=3.0
